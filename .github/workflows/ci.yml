@@ -35,8 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (deterministic lockfile)
+        run: npm ci --no-audit --no-fund
       - name: TypeScript strict typecheck
         run: npm run typecheck
       - name: Unit & interop tests (Vitest)
@@ -51,7 +51,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate Compose syntax
-        run: docker compose -f infra/docker-compose.yml config > /dev/null
+      - name: Validate Compose syntax (single & scale)
+        run: |
+          docker compose -f infra/docker-compose.yml config > /dev/null
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.scale.yml --profile scale config > /dev/null
       - name: Validate Flyway SQL files exist
         run: ls -la backend/src/main/resources/db/migration/
