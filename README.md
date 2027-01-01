@@ -14,9 +14,9 @@ Prerequisites: Docker Desktop (or WSL2 Ubuntu with Docker Engine). Optional for 
 docker compose -f infra/docker-compose.yml up --build
 ```
 
-Optional two-replica horizontal scaling demo (shared PostgreSQL Spring Session + shared keys):
+Optional two-replica horizontal scaling demo (shared PostgreSQL sessions, shared keys, Nginx `least_conn` load balancing across `api` and `api-2`):
 ```bash
-docker compose -f infra/docker-compose.yml --profile scale up --build
+docker compose -f infra/docker-compose.yml -f infra/docker-compose.scale.yml --profile scale up --build
 ```
 
 Optional monitoring (Prometheus on `:9090`, Grafana on `:3000`):
@@ -37,6 +37,7 @@ bash infra/scripts/reset-demo.sh
 | OpenAPI / Swagger UI | http://localhost:8088/swagger-ui.html |
 | Health Readiness Probe | http://localhost:8088/actuator/health/readiness |
 | Public JWKS (ES256 public keys only) | http://localhost:8088/api/v1/keys/jwks |
+| PostgreSQL 16 (host tool access) | `localhost:5433` (DB/user: `railsecure`, mapped from container `5432`) |
 
 ## Local Demo Accounts (`RAILSECURE_DEMO_ENABLED=true` only)
 
