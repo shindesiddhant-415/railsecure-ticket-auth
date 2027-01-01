@@ -1,0 +1,10 @@
+railsecure:
+  demo:
+    enabled: true
+  adapter-api-key: ${RAILSECURE_ADAPTER_API_KEY:demo-booking-adapter-key-change-me}
+  allowed-origins: ${RAILSECURE_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080,http://localhost:8088,http://127.0.0.1:5173,http://127.0.0.1:8080}
+  rate-limit:
+    verify-per-minute: 6000
+    issue-per-minute: 3000
+    sync-per-minute: 1200
+    auth-per-minute: 200

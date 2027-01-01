@@ -1,0 +1,17 @@
+{
+  "note": "Shared ES256 interoperability fixture (DEMO ONLY - public key only, private key discarded after generation)",
+  "kid": "rs-interop-es256-01",
+  "expectedIssuer": "railsecure-demo.local",
+  "expectedAudience": "railsecure-verifier-demo",
+  "publicJwk": {
+    "kty": "EC",
+    "x": "94LYaE-psTPgpvd0AGj_C4hK6RHDmsXWg32RmK8qAXE",
+    "y": "O1tNWCuxgmerFtUKZSKmHEGaXNVikP9nPAKRLU6yy3s",
+    "crv": "P-256",
+    "kid": "rs-interop-es256-01",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "validCompactJws": "eyJhbGciOiJFUzI1NiIsInR5cCI6InJhaWxzZWN1cmUtZGVtbytqd3MiLCJraWQiOiJycy1pbnRlcm9wLWVzMjU2LTAxIn0.eyJpc3MiOiJyYWlsc2VjdXJlLWRlbW8ubG9jYWwiLCJhdWQiOiJyYWlsc2VjdXJlLXZlcmlmaWVyLWRlbW8iLCJ2ZXIiOiIyLjAtZGVtbyIsImp0aSI6IlRLVC1JTlRFUk9QLTAwMSIsInJlZiI6IklOVFIwMDAxIiwiZW50IjoiRU5ULUlOVEVST1AtMDAxIiwiY3ZlciI6MSwiY2giOiJDT1VOVEVSX1BBUEVSIiwic3ZjIjoiRFItMTAxIiwicnVuIjoiRFItMTAxLTIwMjcwMTAxIiwib3JnIjoiS1ZSIiwiZHN0IjoiR0RQIiwiY2xzIjoiMlMiLCJjY2giOiJDMSIsInNlYXQiOiJDMS0xMiIsInBheCI6IkludGVyb3AgRGVtbyBQYXgiLCJsZWdzIjpbIkRSLTEwMS0yMDI3MDEwMS1MMSIsIkRSLTEwMS0yMDI3MDEwMS1MMiJdLCJ2cmVmIjoiVi1JTlRSIiwiaWF0IjoxNzk4NzYxNjAwLCJuYmYiOjE3OTg3NjE2MDAsImV4cCI6MTkyNDkwNTYwMCwiZGVtbyI6Ik5PVF9WQUxJRF9GT1JfVFJBVkVMIn0.fTwTh0dapP5JnzJnMPv_0YXEmq_c7FUhwYola1rr8dPg2FnK24TvRlzzJV0tb3nHuPG66FYIRvIwzdm2uIJ0IA",
+  "tamperedCompactJws": "eyJhbGciOiJFUzI1NiIsInR5cCI6InJhaWxzZWN1cmUtZGVtbytqd3MiLCJraWQiOiJycy1pbnRlcm9wLWVzMjU2LTAxIn0.eyJpc3MiOiJyYWlsc2VjdXJlLWRlbW8ubG9jYWwiLCJhdWQiOiJyYWlsc2VjdXJlLXZlcmlmaWVyLWRlbW8iLCJ2ZXIiOiIyLjAtZGVtbyIsImp0aSI6IlRLVC1JTlRFUk9QLTAwMSIsInJlZiI6IklOVFIwMDAxIiwiZW50IjoiRU5ULUlOVEVST1AtMDAxIiwiY3ZlciI6MSwiY2giOiJDT1VOVEVSX1BBUEVSIiwic3ZjIjoiRFItMTAxIiwicnVuIjoiRFItMTAxLTIwMjcwMTAxIiwib3JnIjoiS1ZSIiwiZHN0IjoiR0RQIiwiY2xzIjoiMlMiLCJjY2giOiJDMSIsInNlYXQiOiJDMS0xMiIsInBheCI6IkludGVyb3AgRGVtbyBQYXgiLCJsZWdzIjpbIkRSLTEwMS0yMDI3MDEwMS1MMSIsIkRSLTEwMS0yMDI3MDEwMS1MMiJdLCJ2cmVmIjoiVi1JTlRSIiwiaWF0IjoxNzk4NzYxNjAwLCJuYmYiOjE3OTg3NjE2MDAsImV4cCI6MTkyNDkwNTYwMCwiZGVtbyI6Ik5PVF9WQUxJRF9GT1JfVFJBVkVMIn0.fTwTh0dapP5Jn81nMPv_0YXEmq_c7FUhwYola1rr8dPg2FnK24TvRlzzJV0tb3nHuPG66FYIRvIwzdm2uIJ0IA"
+}

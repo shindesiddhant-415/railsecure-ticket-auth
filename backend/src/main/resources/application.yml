@@ -1,0 +1,107 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        name: RAILSECURE_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${RAILSECURE_COOKIE_SECURE:false}
+      timeout: 8h
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: railsecure-backend
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/railsecure}
+    username: ${SPRING_DATASOURCE_USERNAME:railsecure}
+    password: ${SPRING_DATASOURCE_PASSWORD:railsecure_local_dev_only}
+    hikari:
+      pool-name: railsecure-hikari
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN:5}
+      connection-timeout: 5000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: never
+      table-name: SPRING_SESSION
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: railsecure-backend
+      replica: ${RAILSECURE_REPLICA_ID:api-local-1}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+railsecure:
+  demo:
+    enabled: ${RAILSECURE_DEMO_ENABLED:false}
+  issuer: ${RAILSECURE_ISSUER:railsecure-demo.local}
+  audience: ${RAILSECURE_AUDIENCE:railsecure-verifier-demo}
+  operator-name: "Dakshin Rail Demo"
+  disclaimer: "DEMO • NOT VALID FOR TRAVEL"
+  keys-dir: ${RAILSECURE_KEYS_DIR:./data/keys}
+  pdf-storage-dir: ${RAILSECURE_PDF_STORAGE_DIR:./data/pdfs}
+  adapter-api-key: ${RAILSECURE_ADAPTER_API_KEY:}
+  replica-id: ${RAILSECURE_REPLICA_ID:api-local-1}
+  allowed-origins: ${RAILSECURE_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080,http://localhost:8088}
+  bundle-ttl-minutes: ${RAILSECURE_BUNDLE_TTL_MINUTES:480}
+  clock-skew-seconds: ${RAILSECURE_CLOCK_SKEW_SECONDS:120}
+  sync:
+    max-batch-size: 50
+    max-payload-bytes: 524288
+  outbox:
+    poll-interval-ms: 1500
+    max-attempts: 5
+    enabled: true
+  rate-limit:
+    enabled: true
+    verify-per-minute: 600
+    issue-per-minute: 240
+    sync-per-minute: 120
+    auth-per-minute: 30
+  verification-pool:
+    max-concurrent: 64
+  issuance-pool:
+    max-concurrent: 32
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{correlationId:-none}] [%X{replicaId:-local}] %logger{36} - %msg%n"
+  level:
+    root: INFO
+    com.railsecure: INFO
+    org.springframework.security: WARN

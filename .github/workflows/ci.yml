@@ -1,0 +1,57 @@
+name: RailSecure v2 CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend Build & Test (Java 21)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run Maven unit & interop tests
+        run: mvn -B test
+      - name: Package JAR
+        run: mvn -B -DskipTests package
+
+  frontend:
+    name: Frontend Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript strict typecheck
+        run: npm run typecheck
+      - name: Unit & interop tests (Vitest)
+        run: npm test
+      - name: Production Vite build
+        run: npm run build
+      - name: Dependency audit (high severity)
+        run: npm audit --audit-level=high || true
+
+  migrations-and-compose:
+    name: Validate Docker Compose & PostgreSQL Migrations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose syntax
+        run: docker compose -f infra/docker-compose.yml config > /dev/null
+      - name: Validate Flyway SQL files exist
+        run: ls -la backend/src/main/resources/db/migration/

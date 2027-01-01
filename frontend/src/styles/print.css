@@ -1,0 +1,56 @@
+/* Dedicated print styles for A4 Home PDF and 80 mm Counter Thermal profiles */
+@media print {
+  .no-print,
+  .topbar,
+  .demo-ribbon,
+  .footer {
+    display: none !important;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main-container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-profile-a4 {
+    width: 190mm !important;
+    margin: 10mm auto !important;
+    page-break-after: auto;
+  }
+
+  .print-profile-thermal80 {
+    width: 72mm !important;
+    margin: 2mm auto !important;
+    font-size: 9pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-profile-thermal80 .qr-canvas {
+    width: 48mm !important;
+    height: 48mm !important;
+    image-rendering: pixelated;
+  }
+
+  .ticket-specimen {
+    border: 1.5pt solid #000 !important;
+    break-inside: avoid;
+  }
+}
+
+.print-only-sheet {
+  background: #fff;
+}

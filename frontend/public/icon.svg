@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="RailSecure v2 Demo Logo">
+  <rect width="128" height="128" rx="24" fill="#0f4c5c"/>
+  <path d="M22 64 H106" stroke="#f6f3ed" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="30" cy="64" r="11" fill="#f6f3ed"/>
+  <circle cx="64" cy="64" r="9" fill="#d97706"/>
+  <circle cx="98" cy="64" r="11" fill="#f6f3ed"/>
+  <path d="M40 36 L64 22 L88 36" fill="none" stroke="#a7d7de" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 92 L64 106 L88 92" fill="none" stroke="#a7d7de" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

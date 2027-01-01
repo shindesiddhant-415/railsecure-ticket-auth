@@ -1,0 +1,40 @@
+name: RailSecure v2 Load Tests (Manual Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Load profile to run against an isolated local/staging target"
+        required: true
+        default: "laptop"
+        type: choice
+        options:
+          - smoke
+          - laptop
+          - national-reference
+          - booking-opening
+          - group-travel
+          - station-rush
+          - coverage-returns
+          - combined-stress
+      target_url:
+        description: "Owned isolated target URL (NEVER target real railway services)"
+        required: true
+        default: "http://localhost:8088"
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse non-isolated URLs
+        run: |
+          if [[ "${{ inputs.target_url }}" == *"indianrailways.gov.in"* ]] || [[ "${{ inputs.target_url }}" == *"irctc"* ]]; then
+            echo "Refusing to target real railway services."
+            exit 1
+          fi
+      - name: Run k6 (manual opt-in)
+        uses: grafana/k6-action@v0.3.1
+        with:
+          filename: tests/load/railsecure-load.js
+          flags: -e PROFILE=${{ inputs.profile }} -e BASE_URL=${{ inputs.target_url }} -e CONFIRM_LOAD_TEST=true

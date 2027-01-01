@@ -1,0 +1,52 @@
+:root {
+  /* Palette: Warm transport operations */
+  --bg-page: #f4f1ea;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #ebe6dc;
+  --bg-nav: #0c3d4a;
+
+  --ink-primary: #182026;
+  --ink-secondary: #4a5761;
+  --ink-muted: #66737c;
+  --ink-on-dark: #f7f4ee;
+
+  --teal: #0f4c5c;
+  --teal-hover: #0a3a47;
+  --teal-soft: #e2eff2;
+  --teal-border: #9ec1c9;
+
+  --amber: #a35200;
+  --amber-bg: #fef3dc;
+  --amber-border: #e5b762;
+
+  --red: #a61d24;
+  --red-bg: #fce8e8;
+  --red-border: #df9094;
+
+  --green: #146346;
+  --green-bg: #e3f4ec;
+  --green-border: #87c7ab;
+
+  --border: #d5cfc3;
+  --border-strong: #b6afa1;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(24, 32, 38, 0.06);
+  --shadow-md: 0 6px 20px rgba(24, 32, 38, 0.08);
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --focus-ring: 0 0 0 3px rgba(15, 76, 92, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

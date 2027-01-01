@@ -1,0 +1,11 @@
+test_batch_id,mode,printer_profile,paper_type,device_model,lighting,specimen_type,is_original_or_copy,condition,denominator_scans,first_scan_read_success,first_scan_rate_pct,median_decision_ms,p95_decision_ms,false_suspicion_count,missed_copy_or_edit_count,incorrect_conflict_count,inconclusive_count,patch_status,unmeasured_reason
+BATCH-TBD-01,QR_ONLY_BASELINE,THERMAL_80_203DPI,Thermal Roll 80mm,,Indoor Daylight,S-CLEAN-CNT,ORIGINAL,Clean,,,,,,,,,,,Unmeasured - physical printer trial pending
+BATCH-TBD-02,RAILSECURE_V2,THERMAL_80_203DPI,Thermal Roll 80mm,,Indoor Daylight,S-CLEAN-CNT,ORIGINAL,Clean,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-03,RAILSECURE_V2,THERMAL_80_203DPI,Thermal Roll 80mm,,Indoor Daylight,S-COPY-CNT,COPY,Photocopy,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-04,RAILSECURE_V2,THERMAL_80_203DPI,Thermal Roll 80mm,,Indoor Daylight,S-EDIT-TEXT,MODIFIED,Edited visible field,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-05,RAILSECURE_V2,A4_HOME_300DPI,A4 75gsm,,Indoor Daylight,S-REPRINT-HOM,REPRINT,Clean identical reprint,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-06,RAILSECURE_V2,THERMAL_80_203DPI,Thermal Roll 80mm,,Low Light,S-FADE-THM,ORIGINAL,Faded thermal,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-07,RAILSECURE_V2,A4_HOME_300DPI,A4 75gsm,,Indoor Daylight,S-CREASE,ORIGINAL,Creased/folded,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-08,RAILSECURE_V2,A4_HOME_300DPI,A4 75gsm,,Indoor Daylight,S-MOIST,ORIGINAL,Light moisture,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-09,RAILSECURE_V2,A4_HOME_300DPI,A4 75gsm,,Indoor Daylight,S-WEAR,ORIGINAL,Handling wear,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending
+BATCH-TBD-10,RAILSECURE_V2,A4_HOME_300DPI,A4 75gsm,,Indoor Daylight,S-MARKED,ORIGINAL,Legitimately punched Leg 1,,,,,,,,,PHYSICAL_CHECK_UNAVAILABLE,Unmeasured - physical printer trial pending

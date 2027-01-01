@@ -1,0 +1,20 @@
+spring:
+  flyway:
+    enabled: false
+  session:
+    store-type: none
+  datasource:
+    url: jdbc:h2:mem:railsecure;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+railsecure:
+  demo:
+    enabled: false
+  keys-dir: ./target/test-keys
+  pdf-storage-dir: ./target/test-pdfs
+  outbox:
+    enabled: false
+  rate-limit:
+    enabled: false
