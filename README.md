@@ -12,7 +12,7 @@ Prerequisites: Docker Desktop (or WSL2 Ubuntu with Docker Engine). Optional for 
 ```bash
 # Single API replica + PostgreSQL 16 + Frontend + Nginx on http://localhost:8088
 docker compose -f infra/docker-compose.yml up --build
-```
+``` 
 
 Optional two-replica horizontal scaling demo (shared PostgreSQL sessions, shared keys, Nginx `least_conn` load balancing across `api` and `api-2`):
 ```bash
